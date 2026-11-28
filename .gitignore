@@ -5,3 +5,6 @@ localwallet-*.json
 # extension signing key: keeps the extension ID stable, never commit
 key.pem
 *.pem
+
+# store build output
+dist/

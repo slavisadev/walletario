@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- 96x96 artwork centred with 16px transparent padding, per Chrome Web Store icon guidelines -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#2f6fde"/>
+  <rect x="30" y="38" width="62" height="14" rx="5" fill="#ffffff" opacity="0.55" transform="rotate(-10 61 45)"/>
+  <rect x="28" y="46" width="72" height="50" rx="9" fill="#ffffff"/>
+  <rect x="74" y="61" width="26" height="20" rx="6" fill="#cfdcf7"/>
+  <circle cx="84" cy="71" r="4.5" fill="#2f6fde"/>
+</svg>

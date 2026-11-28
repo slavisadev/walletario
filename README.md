@@ -24,7 +24,7 @@ Sign-in uses `chrome.identity`, which works in Google Chrome (not Chromium, Brav
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID**, application type **Chrome Extension**, item ID `inhfpiahndlpkkjlffimgcdgnknokfeo`.
 5. Copy the client ID into `manifest.json` → `oauth2.client_id`, reload the extension, and click **Sign in with Google**.
 
-When you publish to the Chrome Web Store, the store assigns its own ID: create a second OAuth client for that ID (or upload with this `key` to keep the same one).
+The Chrome Web Store assigns its own extension ID, which needs its own OAuth client; see [Publishing](#publishing-to-the-chrome-web-store).
 
 ### How sync works
 
@@ -33,6 +33,19 @@ When you publish to the Chrome Web Store, the store assigns its own ID: create a
 - On opening the app, and whenever its tab comes back into view, the Drive copy is downloaded; the newer of the two copies (by `updatedAt`) wins.
 - On the first sign-in, if the Google account already has data, you're asked whether to use the Drive copy or upload this device's data.
 - Sign out stops syncing on this device; the data stays both locally and in Drive. Edits made on two devices at the same time are not merged: the last one saved wins.
+
+## Publishing to the Chrome Web Store
+
+Listing text, permission justifications and privacy answers are in [`store/LISTING.md`](store/LISTING.md); screenshots and the promo tile are in `store/`; the privacy policy is [`PRIVACY.md`](PRIVACY.md).
+
+1. **Developer account:** register at <https://chrome.google.com/webstore/devconsole> (one-time US$5 fee) and verify your contact email.
+2. **First upload to get the store ID:** build with any client ID, e.g. `CLIENT_ID=placeholder.apps.googleusercontent.com node scripts/build.mjs`, then in the dashboard click **New item** and upload `dist/localwallet-<version>.zip`. Don't submit yet; just note the 32-letter item ID it shows.
+3. **OAuth client for the store ID:** in Google Cloud Console → Credentials, create an OAuth client of type *Chrome Extension* with that item ID.
+4. **OAuth consent screen:** set the app name, support email, privacy policy URL and homepage, then click **Publish app** to move it from *Testing* to *In production* (otherwise only test users can sign in). `drive.appdata` is a non-sensitive scope, so no security assessment is needed.
+5. **Final build:** bump `version` in `manifest.json`, then run `CLIENT_ID=<store client id>.apps.googleusercontent.com node scripts/build.mjs` and upload the new zip to the same item (**Package → Upload new package**).
+6. **Fill in the tabs** from `store/LISTING.md` (Store listing, Privacy practices, Distribution) and click **Submit for review**.
+
+`scripts/build.mjs` copies only the runtime files, removes the `key` field (the store rejects it and signs the package itself), and refuses to build while the client ID is still a placeholder. For later releases, bump `version` and repeat step 5.
 
 ## Features
 
@@ -60,6 +73,10 @@ The rate per unit is `exchange_middle / parity`, in RSD.
 | `manifest.json` | Manifest V3 definition, storage, identity and rate-service/Drive permissions, OAuth client ID |
 | `background.js` | Opens or focuses the app tab when the toolbar icon is clicked |
 | `app.html` / `app.css` / `app.js` | The single page: table, totals, conversion, history, Google Drive sync |
+| `icons/` | Extension icons (`icon.svg` is the source) |
+| `scripts/build.mjs` | Builds the Web Store zip into `dist/` |
+| `store/` | Store listing text, screenshots and promo tile |
+| `PRIVACY.md` | Privacy policy linked from the store listing |
 
 ## Data format
 
